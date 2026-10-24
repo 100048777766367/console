@@ -1,0 +1,12 @@
+{
+    "contract_id": "bodhi.console.v1",
+    "identity": "100048777766367/console",
+    "genesis_root": "100048777766367/contract",
+    "archetype": "TRUTH_ORACLE",
+    "role": "FACTORY_ANDON_DASHBOARD_CONSOLE",
+    "network_partners": {
+        "pilot": "100048777766367/pilot",
+        "storage": "100048777766367/storage"
+    },
+    "io_specification": "I/O (VISUAL_TELEMETRY_ANDON)"
+}
