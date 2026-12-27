@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bodhi-Atlas &amp; Andon Command Center v3.1</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #192340;
+      --border: #2a3963;
+      --text: #e8eefc;
+      --muted: #9eb0d9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --accent: #38bdf8;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162244, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; outline: 2px solid var(--accent); outline-offset: 2px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 16, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; }
+    .brand p { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    button, input, select {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.45rem 0.75rem; font-size: 0.88rem;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    main { max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; display: grid; gap: 1.25rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.1rem 1.25rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; margin: 0.25rem 0; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; }
+    .andon-rail {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem;
+    }
+    .station {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.65rem; text-align: center; transition: transform 0.15s ease;
+    }
+    .station:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .station .step { font-size: 0.72rem; color: var(--muted); }
+    .station .name { font-weight: 700; margin: 0.2rem 0; font-size: 0.92rem; }
+    .station .st { font-size: 0.78rem; }
+    .badge {
+      display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .badge-ok { color: #86efac; border-color: #166534; background: rgba(34, 197, 94, 0.12); }
+    .badge-warn { color: #fde68a; border-color: #854d0e; background: rgba(245, 158, 11, 0.12); }
+    .badge-bad { color: #fca5a5; border-color: #991b1b; background: rgba(239, 68, 68, 0.15); }
+    .chem-grid { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; align-items: center; }
+    .chem-img {
+      width: 110px; height: 110px; object-fit: contain;
+      background: #fff; border-radius: 10px; padding: 6px;
+    }
+    .bar-wrap { background: #0c1326; border-radius: 6px; height: 10px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 6px; }
+    .table-wrap { overflow-x: auto; max-height: 460px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid rgba(42, 57, 99, 0.55); }
+    th { position: sticky; top: 0; background: var(--surface-2); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; align-items: center; }
+    .map-box {
+      width: 100%; height: 270px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); background: #091224; position: relative;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="brand">
+      <h1>🗺️ BODHI-ATLAS &amp; ANDON COMMAND CENTER v3.1</h1>
+      <p id="meta-line" aria-live="polite">Đang tải dữ liệu live telemetry từ GitHub...</p>
+    </div>
+    <nav class="controls" aria-label="Bảng điều khiển nhanh">
+      <button id="btn-refresh" type="button">🔄 Làm mới Live</button>
+      <label class="sr-only" for="gmaps-key">Google Maps API Key</label>
+      <input id="gmaps-key" type="password" placeholder="Google Maps API Key (tùy chọn)" autocomplete="off" />
+      <button id="btn-gmaps" type="button">🌍 Bật Google Maps</button>
+    </nav>
+  </header>
+
+  <main role="main">
+    <section class="kpi-grid" aria-label="Chỉ số sức khỏe hệ sinh thái">
+      <article class="card">
+        <div class="kpi-label">Homeostasis Index Thực</div>
+        <div class="kpi-val" id="kpi-health">--%</div>
+        <div class="kpi-sub" id="kpi-trend">Đang tính toán...</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Đỉnh Tiến Hóa (High-Water Mark)</div>
+        <div class="kpi-val" id="kpi-hwm">--%</div>
+        <div class="kpi-sub" id="kpi-hwm-sub">Đường chéo chứng khoán</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Tổng Hạm Đội Bodhi</div>
+        <div class="kpi-val" id="kpi-total">--</div>
+        <div class="kpi-sub" id="kpi-breakdown">5 Phân hệ</div>
+      </article>
+      <article class="card">
+        <div class="kpi-label">Tỉ Lệ CI Khỏe Toàn Đàn</div>
+        <div class="kpi-val" id="kpi-ci">--%</div>
+        <div class="kpi-sub" id="kpi-synapse">Synapse ACK: --%</div>
+      </article>
+    </section>
+
+    <section class="card" aria-label="Băng chuyền Andon 13 công đoạn">
+      <h2>
+        <span>🏭 Băng Chuyền Nhà Máy Phần Mềm — Màn Hình Andon (13 Công Đoạn)</span>
+        <span class="badge" id="andon-summary">Đang đồng bộ...</span>
+      </h2>
+      <div class="andon-rail" id="andon-rail"></div>
+    </section>
+
+    <section class="two-col">
+      <article class="card" aria-label="Biểu đồ đường chéo tiến hóa">
+        <h2>
+          <span>📈 Đường Chéo Tiến Hóa (Monotonic Ratchet)</span>
+          <span class="badge badge-ok" id="ratchet-badge">High-Water Mark</span>
+        </h2>
+        <svg id="ratchet-svg" viewBox="0 0 560 220" width="100%" height="220" role="img" aria-label="Biểu đồ lịch sử Homeostasis Index và High-Water Mark"></svg>
+      </article>
+
+      <article class="card" aria-label="Cảm biến khứu giác hóa học thực">
+        <h2>
+          <span>🧪 Cảm Biến Khứu Giác Thảo Mộc &amp; Hóa Học (PubChem)</span>
+          <span class="badge" id="chem-badge">Olfactory v2.0</span>
+        </h2>
+        <div class="chem-grid" id="chem-panel">
+          <div>Đang nạp dữ liệu `olfactory/synapse_forward.json`...</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="two-col">
+      <article class="card" aria-label="Bản đồ hải đăng toàn cầu">
+        <h2>
+          <span>🌍 Bản Đồ Hải Đăng &amp; Shadow Clones (Google Maps Platform Ready)</span>
+          <span class="badge" id="map-mode-badge">SVG Topology</span>
+        </h2>
+        <div id="map-box" class="map-box">
+          <svg id="world-svg" viewBox="0 0 640 270" width="100%" height="270" role="img" aria-label="Bản đồ tọa độ các cụm máy chủ và nút Bodhi"></svg>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Kiểm toán 12 luật cân bằng nội môi">
+        <h2><span>🛡️ 12 Luật Cân Bằng Nội Mô Thực</span><span class="badge" id="audit-badge">12 Rules</span></h2>
+        <div class="table-wrap" style="max-height: 270px;">
+          <table>
+            <thead><tr><th>#</th><th>Quy Tắc</th><th>Trạng Thái</th><th>Đo Kiểm Thực</th></tr></thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="card" aria-label="Bản đồ toàn bộ 85 nút mạng Bodhi">
+      <h2>
+        <span>🛰️ Ma Trận Toàn Hạm Đội 5 Phân Hệ</span>
+        <span class="badge" id="fleet-count-badge">0 nút</span>
+      </h2>
+      <div class="filter-bar">
+        <label class="sr-only" for="filter-sub">Lọc theo phân hệ</label>
+        <select id="filter-sub">
+          <option value="ALL">Tất cả 5 Phân hệ</option>
+          <option value="P1_CONSTITUTION_CONTROL">P1: Hiến pháp &amp; Chỉ huy</option>
+          <option value="P2_SOFTWARE_FACTORY">P2: Nhà máy Phần mềm (28 trạm)</option>
+          <option value="P3_INDUSTRIAL_PIPELINE">P3: Chuỗi Tri thức &amp; Tính toán</option>
+          <option value="P4_NEXUS_CONSTELLATION">P4: Chòm sao Nexus</option>
+          <option value="P5_SENSORY_SWARM_CORE">P5: Giác quan &amp; Bầy Nơ-ron</option>
+        </select>
+        <label class="sr-only" for="filter-health">Lọc theo trạng thái</label>
+        <select id="filter-health">
+          <option value="ALL">Mọi trạng thái</option>
+          <option value="HEALTHY">🟢 Khỏe / Sẵn sàng</option>
+          <option value="CI_FAIL">🔴 Lỗi CI</option>
+          <option value="GHOST">⚪ Ghost (&gt;72h)</option>
+          <option value="STALE">🟠 Quá TTL</option>
+          <option value="RUNNING">🟡 Đang chạy</option>
+        </select>
+        <label class="sr-only" for="search-node">Tìm tên nút mạng</label>
+        <input id="search-node" type="search" placeholder="Tìm tên nút mạng (vd: cortex, olfactory, open)..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>STT</th><th>Phân Hệ</th><th>Nút Mạng</th><th>Sức Khỏe</th><th>CI Gần Nhất</th><th>Tuổi</th><th>Synapse CID</th></tr>
+          </thead>
+          <tbody id="fleet-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Bodhi-Atlas v3.1 &amp; Console Andon v2.0 · Dữ liệu hóa học: <a href="https://pubchem.ncbi.nlm.nih.gov/docs/citation-guidelines" target="_blank" rel="noopener">PubChem PUG REST</a> · Tương thích Google Maps Platform &amp; Chrome DevTools Audit.
+  </footer>
+
+  <script>
+    const OWNER = "100048777766367";
+    const ANDON_STATIONS = ["clean","open","tag","verify","storage","choice","investigation","medicine","cover","on","review","testing","release"];
+    const GEO_HUBS = [
+      { id: "vn", label: "Chỉ huy Việt Nam (STUMNOGHI)", lat: 21.0285, lng: 105.8542, x: 495, y: 122, color: "#38bdf8" },
+      { id: "us-east", label: "GitHub Actions Runners (Azure EastUS2)", lat: 36.6681, lng: -78.3889, x: 185, y: 98, color: "#22c55e" },
+      { id: "pubchem", label: "NCBI PubChem PUG REST (Bethesda, MD)", lat: 38.9959, lng: -77.1003, x: 192, y: 92, color: "#a78bfa" },
+      { id: "eu", label: "Mirror Dự phòng Châu Âu (Hermit Crab)", lat: 50.1109, lng: 8.6821, x: 332, y: 78, color: "#f59e0b" }
+    ];
+
+    let state = { health: null, topology: null, olfactory: null };
+
+    async function fetchJson(url) {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }
+
+    async function loadTelemetry() {
+      const meta = document.getElementById("meta-line");
+      meta.textContent = "Đang đồng bộ dữ liệu live từ GitHub raw...";
+      try {
+        const [health, topology, olfactory] = await Promise.all([
+          fetchJson(`https://raw.githubusercontent.com/${OWNER}/atlas/main/synapses/health_report.json`),
+          fetchJson(`https://raw.githubusercontent.com/${OWNER}/atlas/main/synapses/fleet_topology.json`),
+          fetchJson(`https://raw.githubusercontent.com/${OWNER}/olfactory/main/synapse_forward.json`).catch(() => null),
+        ]);
+        state = { health, topology, olfactory };
+        meta.textContent = `Live GitHub · Atlas Epoch #${health.epoch} · Cập nhật: ${new Date((health.timestamp || 0) * 1000).toLocaleString("vi-VN")}`;
+      } catch (err) {
+        try {
+          const snap = await fetchJson("./snapshot.json");
+          state = { health: snap.health_report, topology: snap.fleet_topology, olfactory: snap.olfactory };
+          meta.textContent = `Chế độ Offline Snapshot (${snap.generated_utc || "local"})`;
+        } catch (_) {
+          meta.textContent = "Không tải được live JSON hoặc snapshot.json.";
+          return;
+        }
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      const h = state.health || {};
+      const s = h.summary || {};
+      const hwm = h.high_water_mark || {};
+      const fleet = (state.topology && state.topology.fleet) || [];
+
+      document.getElementById("kpi-health").textContent = `${Number(h.health_score || 0).toFixed(1)}%`;
+      document.getElementById("kpi-trend").textContent = hwm.trend || "Real Homeostasis";
+      document.getElementById("kpi-hwm").textContent = `${Number(hwm.best_health_score || h.health_score || 0).toFixed(1)}%`;
+      document.getElementById("kpi-hwm-sub").textContent = `Đỉnh tại Epoch #${hwm.best_epoch || h.epoch || 1}`;
+      document.getElementById("kpi-total").textContent = `${s.total_nodes || fleet.length} Repos`;
+      document.getElementById("kpi-breakdown").textContent = `${s.scheduled_nodes || 0} cron · ${s.on_demand_nodes || 0} nhà máy`;
+      document.getElementById("kpi-ci").textContent = `${Number(s.ci_healthy_ratio || 0).toFixed(1)}%`;
+      document.getElementById("kpi-synapse").textContent = `Synapse ACK: ${Number(s.synapse_coverage_pct || 0).toFixed(1)}%`;
+
+      renderAndon(fleet);
+      renderRatchet(h.history || [{ epoch: h.epoch || 1, health_score: h.health_score || 0, high_water_mark: hwm.best_health_score || h.health_score || 0 }]);
+      renderChemistry(state.olfactory);
+      renderAudit(h.audit_12_cases || []);
+      renderSvgWorldMap((state.topology && state.topology.shadows) || []);
+      renderFleetTable();
+    }
+
+    function renderAndon(fleet) {
+      const byName = Object.fromEntries(fleet.map(n => [n.name, n]));
+      const rail = document.getElementById("andon-rail");
+      let okCount = 0;
+      rail.innerHTML = ANDON_STATIONS.map((st, idx) => {
+        const node = byName[st];
+        let badge = "⚪ Chờ";
+        if (node) {
+          if (node.ci_state === "failure") badge = "🔴 Lỗi CI";
+          else if (String(node.health).includes("RUNNING")) badge = "🟡 Đang chạy";
+          else { badge = "🟢 Sẵn sàng"; okCount++; }
+        }
+        return `<div class="station">
+          <div class="step">BƯỚC ${String(idx + 1).padStart(2, "0")}</div>
+          <div class="name"><a href="https://github.com/${OWNER}/${st}" target="_blank" rel="noopener">${st}</a></div>
+          <div class="st">${badge}</div>
+        </div>`;
+      }).join("");
+      document.getElementById("andon-summary").textContent = `${okCount}/${ANDON_STATIONS.length} trạm sẵn sàng`;
+    }
+
+    function renderRatchet(history) {
+      const svg = document.getElementById("ratchet-svg");
+      const pts = history.length === 1 ? [history[0], history[0]] : history;
+      const w = 560, h = 220, pad = 34;
+      const xs = (i) => pad + (i / Math.max(pts.length - 1, 1)) * (w - pad * 2);
+      const ys = (v) => h - pad - ((Math.max(0, Math.min(100, v)) / 100) * (h - pad * 2));
+      const hwmPath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xs(i).toFixed(1)},${ys(p.high_water_mark ?? p.health_score).toFixed(1)}`).join(" ");
+      const livePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xs(i).toFixed(1)},${ys(p.health_score).toFixed(1)}`).join(" ");
+      svg.innerHTML = `
+        <line x1="${pad}" y1="${ys(100)}" x2="${w - pad}" y2="${ys(100)}" stroke="#2a3963" stroke-dasharray="4 4"/>
+        <line x1="${pad}" y1="${ys(80)}" x2="${w - pad}" y2="${ys(80)}" stroke="#2a3963" stroke-dasharray="4 4"/>
+        <line x1="${pad}" y1="${ys(50)}" x2="${w - pad}" y2="${ys(50)}" stroke="#2a3963" stroke-dasharray="4 4"/>
+        <text x="6" y="${ys(100) + 4}" fill="#9eb0d9" font-size="10">100%</text>
+        <text x="10" y="${ys(80) + 4}" fill="#9eb0d9" font-size="10">80%</text>
+        <text x="10" y="${ys(50) + 4}" fill="#9eb0d9" font-size="10">50%</text>
+        <path d="${hwmPath}" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6 3"/>
+        <path d="${livePath}" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        ${pts.map((p, i) => `<circle cx="${xs(i).toFixed(1)}" cy="${ys(p.health_score).toFixed(1)}" r="4" fill="#38bdf8"><title>Epoch #${p.epoch}: ${p.health_score}% (Peak ${p.high_water_mark ?? p.health_score}%)</title></circle>`).join("")}
+        <text x="${pad}" y="${h - 8}" fill="#9eb0d9" font-size="11">Xanh dương: Homeostasis thực · Xanh lá nét đứt: Đỉnh Monotonic High-Water Mark</text>
+      `;
+    }
+
+    function renderChemistry(olf) {
+      const box = document.getElementById("chem-panel");
+      if (!olf || !olf.molecular_assay) {
+        box.innerHTML = `<div style="grid-column:1/-1;color:var(--muted)">Chưa có bản ghi <code>molecular_assay</code> từ <code>olfactory/synapse_forward.json</code>.</div>`;
+        return;
+      }
+      const a = olf.molecular_assay;
+      const [nut, tox] = olf.features || [0, 0];
+      const alerts = (a.structural_alerts && a.structural_alerts.length)
+        ? a.structural_alerts.map(x => `<span class="badge badge-warn">${x}</span>`).join(" ")
+        : `<span class="badge badge-ok">Hương thảo mộc dịu</span>`;
+      document.getElementById("chem-badge").textContent = a.classification || "Olfactory v2.0";
+      box.innerHTML = `
+        <img class="chem-img" src="${a.image_2d_url}" alt="Cấu trúc 2D của ${a.title}" loading="lazy" />
+        <div>
+          <div><strong><a href="${a.pubchem_url}" target="_blank" rel="noopener">${a.title}</a></strong> (CID ${a.pubchem_cid} · <code>${a.formula}</code>)</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin:0.2rem 0;">SMILES: <code>${a.smiles}</code> · MW: ${a.molecular_weight} · TPSA: ${a.tpsa} · XLogP: ${a.xlogp}</div>
+          <div style="margin:0.35rem 0;">${alerts}</div>
+          <div style="font-size:0.8rem;margin-top:0.4rem;">🌿 Thụ thể Hương dịu (<code>o_nutrient</code>): ${(nut * 100).toFixed(1)}%
+            <div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(nut * 100)}%;background:var(--ok);"></div></div>
+          </div>
+          <div style="font-size:0.8rem;margin-top:0.35rem;">🌶️ Thụ thể Hương nồng/Lưu huỳnh (<code>o_toxin</code>): ${(tox * 100).toFixed(1)}%
+            <div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(tox * 100)}%;background:var(--warn);"></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAudit(audits) {
+      const tbody = document.getElementById("audit-tbody");
+      const passCount = audits.filter(a => a.level === "PASS").length;
+      document.getElementById("audit-badge").textContent = `${passCount}/${audits.length} PASS`;
+      tbody.innerHTML = audits.map(a => `
+        <tr><td><strong>${a.id}</strong></td><td>${a.case}</td><td>${a.status}</td><td>${a.desc}</td></tr>
+      `).join("");
+    }
+
+    function renderSvgWorldMap(shadows) {
+      const svg = document.getElementById("world-svg");
+      const links = [
+        [GEO_HUBS[0], GEO_HUBS[1]],
+        [GEO_HUBS[1], GEO_HUBS[2]],
+        [GEO_HUBS[0], GEO_HUBS[3]],
+        [GEO_HUBS[1], GEO_HUBS[3]]
+      ];
+      svg.innerHTML = `
+        <rect width="640" height="270" fill="#091224"/>
+        <g stroke="#1b2c52" stroke-width="1">
+          ${[60, 120, 180, 240].map(y => `<line x1="0" y1="${y}" x2="640" y2="${y}"/>`).join("")}
+          ${[128, 256, 384, 512].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="270"/>`).join("")}
+        </g>
+        ${links.map(([a, b]) => `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4"/>`).join("")}
+        ${GEO_HUBS.map(h => `
+          <g>
+            <circle cx="${h.x}" cy="${h.y}" r="14" fill="${h.color}" fill-opacity="0.18"/>
+            <circle cx="${h.x}" cy="${h.y}" r="6" fill="${h.color}"><title>${h.label} (${h.lat}, ${h.lng})</title></circle>
+            <text x="${h.x + 10}" y="${h.y + 4}" fill="#e8eefc" font-size="11">${h.label}</text>
+          </g>
+        `).join("")}
+        <text x="14" y="255" fill="#9eb0d9" font-size="11">Shadow Clones bên ngoài: ${shadows.length} · Nhập Google Maps API Key ở thanh trên để nâng lên Google Maps Platform tương tác</text>
+      `;
+    }
+
+    function enableGoogleMaps() {
+      const key = document.getElementById("gmaps-key").value.trim();
+      if (!key) { alert("Vui lòng nhập Google Maps JavaScript API Key của bạn."); return; }
+      window.initBodhiGoogleMap = () => {
+        const container = document.getElementById("map-box");
+        container.innerHTML = "";
+        const map = new google.maps.Map(container, { center: { lat: 25, lng: 15 }, zoom: 2, mapTypeId: "roadmap" });
+        GEO_HUBS.forEach(h => {
+          const marker = new google.maps.Marker({ position: { lat: h.lat, lng: h.lng }, map, title: h.label });
+          const info = new google.maps.InfoWindow({ content: `<strong>${h.label}</strong><br/>(${h.lat}, ${h.lng})` });
+          marker.addListener("click", () => info.open(map, marker));
+        });
+        document.getElementById("map-mode-badge").textContent = "Google Maps Live";
+      };
+      const script = document.createElement("script");
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&callback=initBodhiGoogleMap`;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
+    function renderFleetTable() {
+      const fleet = (state.topology && state.topology.fleet) || [];
+      const sub = document.getElementById("filter-sub").value;
+      const hf = document.getElementById("filter-health").value;
+      const q = document.getElementById("search-node").value.trim().toLowerCase();
+
+      const filtered = fleet.filter(n => {
+        if (sub !== "ALL" && n.sub_ecosystem !== sub) return false;
+        if (q && !String(n.name).toLowerCase().includes(q)) return false;
+        const h = String(n.health || "");
+        if (hf === "HEALTHY" && !h.includes("HEALTHY") && !h.includes("STANDBY_READY")) return false;
+        if (hf === "CI_FAIL" && n.ci_state !== "failure") return false;
+        if (hf === "GHOST" && !n.is_ghost) return false;
+        if (hf === "STALE" && !h.includes("STALE")) return false;
+        if (hf === "RUNNING" && !h.includes("RUNNING")) return false;
+        return true;
+      });
+
+      document.getElementById("fleet-count-badge").textContent = `${filtered.length}/${fleet.length} nút`;
+      document.getElementById("fleet-tbody").innerHTML = filtered.map((n, idx) => {
+        const subCode = String(n.sub_ecosystem || "P5").split("_")[0];
+        const age = n.age_hours == null ? "N/A" : (n.age_hours < 48 ? `${Number(n.age_hours).toFixed(1)}h` : `${(n.age_hours / 24).toFixed(1)}d`);
+        const cid = n.synapse_cid ? `<code>${String(n.synapse_cid).slice(0, 12)}...</code>` : "—";
+        const ciCell = n.ci_run_url ? `<a href="${n.ci_run_url}" target="_blank" rel="noopener"><code>${n.ci_state}</code></a>` : `<code>${n.ci_state || "unknown"}</code>`;
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td><span class="badge">${subCode}</span></td>
+          <td><strong><a href="https://github.com/${OWNER}/${n.name}" target="_blank" rel="noopener">${n.name}</a></strong></td>
+          <td>${n.health || "—"}</td>
+          <td>${ciCell}</td>
+          <td>${age}</td>
+          <td>${cid}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("btn-refresh").addEventListener("click", loadTelemetry);
+    document.getElementById("btn-gmaps").addEventListener("click", enableGoogleMaps);
+    document.getElementById("filter-sub").addEventListener("change", renderFleetTable);
+    document.getElementById("filter-health").addEventListener("change", renderFleetTable);
+    document.getElementById("search-node").addEventListener("input", renderFleetTable);
+    loadTelemetry();
+  </script>
+</body>
+</html>
