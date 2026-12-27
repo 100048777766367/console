@@ -1,5 +1,29 @@
-# 🖥️ Bodhi Sovereign Node: `console`
-> **Vai trò:** Bảng Điều Khởi Trực Quan, Màn Hình Andon & Giám Sát Băng Chuyền Nhà Máy.
+# 🖥️ BODHI CONSOLE v2.0 — MÀN HÌNH ANDON & ĐÀI CHỈ HUY TRỰC QUAN
 
-- **Nhiệm vụ:** Hiển thị thời gian thực đường đi của khôi phôi (`capsule`), thu thập câu trả lời từ các trạm và phát hiện sự cố (lỗi lệch pha, lỗi cú pháp).
-- **Hạ tầng:** Python 3.14 & Actions Setup v7.
+> **Cập nhật:** `2026-12-27 22:24 UTC` | **Atlas Epoch:** `#165` | **Homeostasis:** `94.2%` | **Tổng nút:** `85`
+> **Cảm biến Khứu giác Hóa học (`olfactory`):** **(+)-Limonene** (`CID 440917`, `C10H16`, `🌿 SWEET_FLORAL_AROMA`)
+
+## 🏭 Băng Chuyền Andon 13 Công Đoạn (Live Telemetry)
+
+| Bước | Trạm Nhà Máy | Trạng Thái Andon | CI Gần Nhất |
+| :---: | :--- | :---: | :---: |
+| `01` | **[clean](https://github.com/100048777766367/clean)** | 🟢 READY | `success` |
+| `02` | **[open](https://github.com/100048777766367/open)** | 🟢 READY | `success` |
+| `03` | **[tag](https://github.com/100048777766367/tag)** | 🟡 RUNNING | `queued` |
+| `04` | **[verify](https://github.com/100048777766367/verify)** | 🟢 READY | `success` |
+| `05` | **[storage](https://github.com/100048777766367/storage)** | 🟢 READY | `success` |
+| `06` | **[choice](https://github.com/100048777766367/choice)** | 🟢 READY | `success` |
+| `07` | **[investigation](https://github.com/100048777766367/investigation)** | 🟢 READY | `success` |
+| `08` | **[medicine](https://github.com/100048777766367/medicine)** | 🟢 READY | `success` |
+| `09` | **[cover](https://github.com/100048777766367/cover)** | 🟢 READY | `success` |
+| `10` | **[on](https://github.com/100048777766367/on)** | 🟢 READY | `success` |
+| `11` | **[review](https://github.com/100048777766367/review)** | 🟢 READY | `success` |
+| `12` | **[testing](https://github.com/100048777766367/testing)** | 🟢 READY | `success` |
+| `13` | **[release](https://github.com/100048777766367/release)** | 🟢 READY | `success` |
+
+## 🌐 Giao Diện Điều Hành Trực Quan (`dashboard/index.html`)
+- Mở tệp [`dashboard/index.html`](dashboard/index.html) (hoặc bật GitHub Pages cho nhánh `main`) để xem:
+  - Đồng hồ Homeostasis & Biểu đồ **Đường Chéo Chứng Khoán (Monotonic High-Water Mark)**
+  - Ma trận lọc tương tác **5 Phân hệ (85 nút Bodhi)**
+  - Băng chuyền Andon 13 trạm & Panel phân tử hóa học `olfactory` (PubChem)
+  - Lớp Bản đồ Hải Đăng Toàn Cầu tương thích **Google Maps Platform Maps JS API**
