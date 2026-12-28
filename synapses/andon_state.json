@@ -1,10 +1,10 @@
 {
     "contract": "bodhi.console.v2",
     "identity": "100048777766367/console",
-    "timestamp": 1798443106,
-    "updated_utc": "2026-12-28 07:31 UTC",
-    "cid": "a48ae82ff5ffc563b67b8448c88b4f8cca0585e69c78ec98cd21586981d54cf23fe4baca32275bd05a643eea9c58c2bfaf94a5705bfb657509e41156bdac3890",
-    "atlas_epoch": 167,
+    "timestamp": 1798486192,
+    "updated_utc": "2026-12-28 19:29 UTC",
+    "cid": "d1a5667827829e9156a7ae0f95d5d0f225487019ae19ab31f00d0fd10b474454ed7afe8589eb6318289e7f8dbaf423aef095cb1c3f65bcbbbed344cae24649e4",
+    "atlas_epoch": 168,
     "health_score": 100.0,
     "high_water_mark": {
         "best_health_score": 100.0,
@@ -12,7 +12,7 @@
         "best_total_nodes": 85,
         "best_epoch": 167,
         "delta_from_peak": 0.0,
-        "trend": "📈 NEW_PEAK (Phá đỉnh tiến hóa)"
+        "trend": "➡️ AT_PEAK (Giữ vững đỉnh)"
     },
     "total_nodes": 85,
     "andon_stations": [
@@ -21,7 +21,7 @@
             "station": "clean",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 61.47,
+            "age_hours": 68.31,
             "url": "https://github.com/100048777766367/clean"
         },
         {
@@ -29,7 +29,7 @@
             "station": "open",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 70.96,
+            "age_hours": 77.8,
             "url": "https://github.com/100048777766367/open"
         },
         {
@@ -37,7 +37,7 @@
             "station": "tag",
             "status": "🟡 RUNNING",
             "ci_state": "queued",
-            "age_hours": 2.4,
+            "age_hours": 9.25,
             "url": "https://github.com/100048777766367/tag"
         },
         {
@@ -45,7 +45,7 @@
             "station": "verify",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 53.13,
+            "age_hours": 59.97,
             "url": "https://github.com/100048777766367/verify"
         },
         {
@@ -53,7 +53,7 @@
             "station": "storage",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 0.05,
+            "age_hours": 6.89,
             "url": "https://github.com/100048777766367/storage"
         },
         {
@@ -61,7 +61,7 @@
             "station": "choice",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 68.47,
+            "age_hours": 75.31,
             "url": "https://github.com/100048777766367/choice"
         },
         {
@@ -69,7 +69,7 @@
             "station": "investigation",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 54.3,
+            "age_hours": 61.14,
             "url": "https://github.com/100048777766367/investigation"
         },
         {
@@ -77,7 +77,7 @@
             "station": "medicine",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 70.46,
+            "age_hours": 77.3,
             "url": "https://github.com/100048777766367/medicine"
         },
         {
@@ -85,7 +85,7 @@
             "station": "cover",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 70.3,
+            "age_hours": 77.14,
             "url": "https://github.com/100048777766367/cover"
         },
         {
@@ -93,7 +93,7 @@
             "station": "on",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 51.96,
+            "age_hours": 58.81,
             "url": "https://github.com/100048777766367/on"
         },
         {
@@ -101,7 +101,7 @@
             "station": "review",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 69.46,
+            "age_hours": 76.31,
             "url": "https://github.com/100048777766367/review"
         },
         {
@@ -109,7 +109,7 @@
             "station": "testing",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 60.12,
+            "age_hours": 66.96,
             "url": "https://github.com/100048777766367/testing"
         },
         {
@@ -117,7 +117,7 @@
             "station": "release",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 61.3,
+            "age_hours": 68.14,
             "url": "https://github.com/100048777766367/release"
         }
     ],
