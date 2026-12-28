@@ -1,25 +1,25 @@
 # 🖥️ BODHI CONSOLE v2.0 — MÀN HÌNH ANDON & ĐÀI CHỈ HUY TRỰC QUAN
 
-> **Cập nhật:** `2026-12-28 00:43 UTC` | **Atlas Epoch:** `#167` | **Homeostasis:** `100.0%` | **Tổng nút:** `0`
-> **Cảm biến Khứu giác Hóa học (`olfactory`):** **(+)-Limonene** (`CID 440917`, `C10H16`, `🌿 SWEET_FLORAL_AROMA`)
+> **Cập nhật:** `2026-12-28 07:31 UTC` | **Atlas Epoch:** `#167` | **Homeostasis:** `100.0%` | **Tổng nút:** `85`
+> **Cảm biến Khứu giác Hóa học (`olfactory`):** **Linalool** (`CID 6549`, `C10H18O`, `🌿 SWEET_FLORAL_AROMA`)
 
 ## 🏭 Băng Chuyền Andon 13 Công Đoạn (Live Telemetry)
 
 | Bước | Trạm Nhà Máy | Trạng Thái Andon | CI Gần Nhất |
 | :---: | :--- | :---: | :---: |
-| `01` | **[clean](https://github.com/100048777766367/clean)** | ⚪ UNKNOWN | `unknown` |
-| `02` | **[open](https://github.com/100048777766367/open)** | ⚪ UNKNOWN | `unknown` |
-| `03` | **[tag](https://github.com/100048777766367/tag)** | ⚪ UNKNOWN | `unknown` |
-| `04` | **[verify](https://github.com/100048777766367/verify)** | ⚪ UNKNOWN | `unknown` |
-| `05` | **[storage](https://github.com/100048777766367/storage)** | ⚪ UNKNOWN | `unknown` |
-| `06` | **[choice](https://github.com/100048777766367/choice)** | ⚪ UNKNOWN | `unknown` |
-| `07` | **[investigation](https://github.com/100048777766367/investigation)** | ⚪ UNKNOWN | `unknown` |
-| `08` | **[medicine](https://github.com/100048777766367/medicine)** | ⚪ UNKNOWN | `unknown` |
-| `09` | **[cover](https://github.com/100048777766367/cover)** | ⚪ UNKNOWN | `unknown` |
-| `10` | **[on](https://github.com/100048777766367/on)** | ⚪ UNKNOWN | `unknown` |
-| `11` | **[review](https://github.com/100048777766367/review)** | ⚪ UNKNOWN | `unknown` |
-| `12` | **[testing](https://github.com/100048777766367/testing)** | ⚪ UNKNOWN | `unknown` |
-| `13` | **[release](https://github.com/100048777766367/release)** | ⚪ UNKNOWN | `unknown` |
+| `01` | **[clean](https://github.com/100048777766367/clean)** | 🟢 READY | `success` |
+| `02` | **[open](https://github.com/100048777766367/open)** | 🟢 READY | `success` |
+| `03` | **[tag](https://github.com/100048777766367/tag)** | 🟡 RUNNING | `queued` |
+| `04` | **[verify](https://github.com/100048777766367/verify)** | 🟢 READY | `success` |
+| `05` | **[storage](https://github.com/100048777766367/storage)** | 🟢 READY | `success` |
+| `06` | **[choice](https://github.com/100048777766367/choice)** | 🟢 READY | `success` |
+| `07` | **[investigation](https://github.com/100048777766367/investigation)** | 🟢 READY | `success` |
+| `08` | **[medicine](https://github.com/100048777766367/medicine)** | 🟢 READY | `success` |
+| `09` | **[cover](https://github.com/100048777766367/cover)** | 🟢 READY | `success` |
+| `10` | **[on](https://github.com/100048777766367/on)** | 🟢 READY | `success` |
+| `11` | **[review](https://github.com/100048777766367/review)** | 🟢 READY | `success` |
+| `12` | **[testing](https://github.com/100048777766367/testing)** | 🟢 READY | `success` |
+| `13` | **[release](https://github.com/100048777766367/release)** | 🟢 READY | `success` |
 
 ## 🌐 Giao Diện Điều Hành Trực Quan (`dashboard/index.html`)
 - Mở tệp [`dashboard/index.html`](dashboard/index.html) (hoặc bật GitHub Pages cho nhánh `main`) để xem:
