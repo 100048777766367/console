@@ -1,18 +1,18 @@
 {
     "contract": "bodhi.console.v2",
     "identity": "100048777766367/console",
-    "timestamp": 1798549825,
-    "updated_utc": "2026-12-29 13:10 UTC",
-    "cid": "6bd537a9c0440b855173e6c5fb3823f69214ecccb5ad79c719c07388ed4cf23c2a4d6a5acdc0c771f20ba567b45f031ce37dd1b0ba239bc75d609f429f6ea61d",
-    "atlas_epoch": 172,
-    "health_score": 96.7,
+    "timestamp": 1798583375,
+    "updated_utc": "2026-12-29 22:29 UTC",
+    "cid": "373a2f033b45a03c1bef93c805c7f95f6c1950cd60c5b99d168736aad900378e69e2a125b9cd202e749d9b84b276eb6fbc677d68ec898ed9eaa69cad53f0acf4",
+    "atlas_epoch": 173,
+    "health_score": 100.0,
     "high_water_mark": {
         "best_health_score": 100.0,
         "best_ci_healthy_ratio": 100.0,
         "best_total_nodes": 85,
         "best_epoch": 167,
-        "delta_from_peak": -3.3,
-        "trend": "🟡 MINOR_DIP (-3.3%)"
+        "delta_from_peak": 0.0,
+        "trend": "➡️ AT_PEAK (Giữ vững đỉnh)"
     },
     "total_nodes": 85,
     "andon_stations": [
@@ -21,7 +21,7 @@
             "station": "clean",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 1.43,
+            "age_hours": 0.74,
             "url": "https://github.com/100048777766367/clean"
         },
         {
@@ -29,7 +29,7 @@
             "station": "open",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 2.43,
+            "age_hours": 0.77,
             "url": "https://github.com/100048777766367/open"
         },
         {
@@ -37,7 +37,7 @@
             "station": "tag",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 2.37,
+            "age_hours": 0.25,
             "url": "https://github.com/100048777766367/tag"
         },
         {
@@ -45,7 +45,7 @@
             "station": "verify",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 2.3,
+            "age_hours": 0.4,
             "url": "https://github.com/100048777766367/verify"
         },
         {
@@ -53,7 +53,7 @@
             "station": "storage",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 2.52,
+            "age_hours": 0.21,
             "url": "https://github.com/100048777766367/storage"
         },
         {
@@ -61,7 +61,7 @@
             "station": "choice",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 95.07,
+            "age_hours": 104.96,
             "url": "https://github.com/100048777766367/choice"
         },
         {
@@ -69,7 +69,7 @@
             "station": "investigation",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 80.9,
+            "age_hours": 90.79,
             "url": "https://github.com/100048777766367/investigation"
         },
         {
@@ -77,7 +77,7 @@
             "station": "medicine",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 97.07,
+            "age_hours": 106.95,
             "url": "https://github.com/100048777766367/medicine"
         },
         {
@@ -85,7 +85,7 @@
             "station": "cover",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 96.9,
+            "age_hours": 106.79,
             "url": "https://github.com/100048777766367/cover"
         },
         {
@@ -93,7 +93,7 @@
             "station": "on",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 78.57,
+            "age_hours": 88.46,
             "url": "https://github.com/100048777766367/on"
         },
         {
@@ -101,7 +101,7 @@
             "station": "review",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 2.4,
+            "age_hours": 0.58,
             "url": "https://github.com/100048777766367/review"
         },
         {
@@ -109,7 +109,7 @@
             "station": "testing",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 2.39,
+            "age_hours": 0.55,
             "url": "https://github.com/100048777766367/testing"
         },
         {
@@ -117,22 +117,24 @@
             "station": "release",
             "status": "🟢 READY",
             "ci_state": "success",
-            "age_hours": 87.9,
+            "age_hours": 97.79,
             "url": "https://github.com/100048777766367/release"
         }
     ],
     "olfactory_assay": {
-        "pubchem_cid": 16666,
-        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/16666",
-        "image_2d_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16666/PNG",
-        "title": "(-)-Menthol",
-        "formula": "C10H20O",
-        "smiles": "CC1CCC(C(C1)O)C(C)C",
-        "molecular_weight": 156.26,
-        "xlogp": 3.0,
-        "tpsa": 20.2,
-        "structural_alerts": [],
-        "classification": "🌿 SWEET_FLORAL_AROMA",
+        "pubchem_cid": 3314,
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3314",
+        "image_2d_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/3314/PNG",
+        "title": "Eugenol",
+        "formula": "C10H12O2",
+        "smiles": "COC1=C(C=CC(=C1)CC=C)O",
+        "molecular_weight": 164.2,
+        "xlogp": 2.0,
+        "tpsa": 29.5,
+        "structural_alerts": [
+            "ALLYL_PHENOL_SPICE_MOTIF"
+        ],
+        "classification": "🌶️ PUNGENT_SPICE_SULFUR",
         "data_source": "pubchem_pug_rest_live"
     }
 }
