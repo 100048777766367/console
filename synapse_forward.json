@@ -1,8 +1,8 @@
 {
     "contract": "bodhi.console.v2",
     "identity": "100048777766367/console",
-    "timestamp": 1798506279,
-    "atlas_epoch": 171,
-    "health_score": 100.0,
-    "cid": "6a03afe9156b9350906df9f0db924c29386616be27739b8eb313f1ca1e821dcb9df8ff7649dda8a206c24e9b40890169c9782e58a775743af2e48d8c9435b2a7"
+    "timestamp": 1798514265,
+    "atlas_epoch": 172,
+    "health_score": 96.7,
+    "cid": "91ddb70c3fe64c80b2a4e3ec8e416895d8c59e6b6859e27acca733fcd8673d9dbb78d233c8471ab42568bdddfaeda96a7df109af70361232c9b0cb5a80bf077e"
 }
