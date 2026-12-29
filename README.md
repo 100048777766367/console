@@ -1,7 +1,7 @@
 # 🖥️ BODHI CONSOLE v2.0 — MÀN HÌNH ANDON & ĐÀI CHỈ HUY TRỰC QUAN
 
-> **Cập nhật:** `2026-12-28 19:29 UTC` | **Atlas Epoch:** `#168` | **Homeostasis:** `100.0%` | **Tổng nút:** `85`
-> **Cảm biến Khứu giác Hóa học (`olfactory`):** **Linalool** (`CID 6549`, `C10H18O`, `🌿 SWEET_FLORAL_AROMA`)
+> **Cập nhật:** `2026-12-29 01:04 UTC` | **Atlas Epoch:** `#171` | **Homeostasis:** `100.0%` | **Tổng nút:** `85`
+> **Cảm biến Khứu giác Hóa học (`olfactory`):** **Isoamyl Acetate** (`CID 31276`, `C7H14O2`, `🌿 SWEET_FLORAL_AROMA`)
 
 ## 🏭 Băng Chuyền Andon 13 Công Đoạn (Live Telemetry)
 
@@ -9,7 +9,7 @@
 | :---: | :--- | :---: | :---: |
 | `01` | **[clean](https://github.com/100048777766367/clean)** | 🟢 READY | `success` |
 | `02` | **[open](https://github.com/100048777766367/open)** | 🟢 READY | `success` |
-| `03` | **[tag](https://github.com/100048777766367/tag)** | 🟡 RUNNING | `queued` |
+| `03` | **[tag](https://github.com/100048777766367/tag)** | 🟢 READY | `success` |
 | `04` | **[verify](https://github.com/100048777766367/verify)** | 🟢 READY | `success` |
 | `05` | **[storage](https://github.com/100048777766367/storage)** | 🟢 READY | `success` |
 | `06` | **[choice](https://github.com/100048777766367/choice)** | 🟢 READY | `success` |
