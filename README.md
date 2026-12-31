@@ -1,7 +1,7 @@
 # 🖥️ BODHI CONSOLE v2.0 — MÀN HÌNH ANDON & ĐÀI CHỈ HUY TRỰC QUAN
 
-> **Cập nhật:** `2026-12-30 22:33 UTC` | **Atlas Epoch:** `#177` | **Homeostasis:** `94.2%` | **Tổng nút:** `85`
-> **Cảm biến Khứu giác Hóa học (`olfactory`):** **Diallyl Disulfide** (`CID 16590`, `C6H10S2`, `🌶️ PUNGENT_SPICE_SULFUR`)
+> **Cập nhật:** `2026-12-31 07:28 UTC` | **Atlas Epoch:** `#177` | **Homeostasis:** `94.2%` | **Tổng nút:** `85`
+> **Cảm biến Khứu giác Hóa học (`olfactory`):** **Vanillin** (`CID 1183`, `C8H8O3`, `🌿 SWEET_FLORAL_AROMA`)
 
 ## 🏭 Băng Chuyền Andon 13 Công Đoạn (Live Telemetry)
 

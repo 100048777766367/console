@@ -1,9 +1,9 @@
 {
     "contract": "bodhi.console.v2",
     "identity": "100048777766367/console",
-    "timestamp": 1798670004,
-    "updated_utc": "2026-12-30 22:33 UTC",
-    "cid": "5748be12509dc14e69292bdabbccaa79f11239efc52ee41a45e0177877c9ec6becaf0335f113b3bc12aab529aff7828ca97dac18e0f682876e95e1e711e1727d",
+    "timestamp": 1798702135,
+    "updated_utc": "2026-12-31 07:28 UTC",
+    "cid": "c3e71a7993080736632d03fb5d76244d267a2de372d81c6e1535045eefc351b23a23b53eaab39252cf7810084b70094b1e09f80ed266f43738f7bf359ab3893f",
     "atlas_epoch": 177,
     "health_score": 94.2,
     "high_water_mark": {
@@ -122,19 +122,17 @@
         }
     ],
     "olfactory_assay": {
-        "pubchem_cid": 16590,
-        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/16590",
-        "image_2d_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16590/PNG",
-        "title": "Diallyl Disulfide",
-        "formula": "C6H10S2",
-        "smiles": "C=CCSSCC=C",
-        "molecular_weight": 146.3,
-        "xlogp": 2.2,
-        "tpsa": 50.6,
-        "structural_alerts": [
-            "ORGANOSULFUR_ALLIUM_MOTIF"
-        ],
-        "classification": "🌶️ PUNGENT_SPICE_SULFUR",
+        "pubchem_cid": 1183,
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/1183",
+        "image_2d_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1183/PNG",
+        "title": "Vanillin",
+        "formula": "C8H8O3",
+        "smiles": "COC1=C(C=CC(=C1)C=O)O",
+        "molecular_weight": 152.15,
+        "xlogp": 1.2,
+        "tpsa": 46.5,
+        "structural_alerts": [],
+        "classification": "🌿 SWEET_FLORAL_AROMA",
         "data_source": "pubchem_pug_rest_live"
     }
 }
